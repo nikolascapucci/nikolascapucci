@@ -92,7 +92,7 @@ footer{padding-top:2rem;border-top:1px solid var(--linha);font-size:.9rem;color:
 
 <section aria-labelledby="estudos">
 <span class="etiqueta">Fichas de estudo</span>
-<h2 id="estudos">Três estudos, três critérios</h2>
+<h2 id="estudos">Estudos e critérios de QA</h2>
 <p class="intro">Cada ficha registra o problema, a evidência observada e o critério de QA. Abra uma ficha para ler.</p>
 <div class="fichas">
 <details class="ficha">
@@ -121,6 +121,17 @@ footer{padding-top:2rem;border-top:1px solid var(--linha);font-size:.9rem;color:
 <div class="criterio"><dt>Critério de QA</dt><dd>Toda nota precisa vir acompanhada de uma justificativa.</dd></div>
 </dl>
 <p class="fonte"><a href="https://github.com/nikolascapucci/-nikos-applypilot/blob/main/src/applypilot/scoring/scorer.py" rel="noopener">Ver scorer.py no GitHub ↗</a></p></div>
+</details>
+<details class="ficha">
+<summary><span class="num">FICHA 04</span><span class="titulo">Como testo o que a IA constrói</span><span class="tipo">Desenvolvimento assistido por IA no Ouviris</span><span class="sinal" aria-hidden="true"></span></summary>
+<div class="corpo" id="estudos-de-ia"><dl>
+<dt>Pergunta de estudo</dt><dd>Como transformar um requisito em um teste capaz de revelar um erro no código gerado por IA?</dd>
+<dt>Minha contribuição</dt><dd>No Ouviris, defini os fluxos e os casos de fronteira de um protótipo de saúde auditiva com dados fictícios. Usei ChatGPT e Codex para desenvolver o protótipo a partir dessas especificações. O assistente gerou código e executou testes. A triagem do portal segue regras determinísticas.</dd>
+<dt>Um caso concreto</dt><dd>Especifiquei que a regra deve combinar medidas da mesma orelha. Um teste usa valores que, se misturados entre direita e esquerda, acionariam o alerta por engano. O resultado esperado é que o alerta permaneça inativo.</dd>
+<dt>Evidência</dt><dd>Na reexecução de 9 de dezembro de 2026, passaram os quatro testes de lógica do portal e os dois do mapa Auracast. O relatório também registra uma falha na geração da página inicial causada pela importação de um ícone.</dd>
+<div class="criterio"><dt>Critério de QA</dt><dd>Para aceitar uma alteração, quero duas evidências da mesma revisão do código: um teste que exercite a regra e uma compilação que gere a página. Cada verificação responde a uma pergunta diferente.</dd></div>
+</dl>
+<p class="fonte">Fonte: relatório de evidências do Ouviris, preparado para minha candidatura ao OpenAI Foundation Fellowship em dezembro de 2026.</p></div>
 </details>
 </div>
 </section>
