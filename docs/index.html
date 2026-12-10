@@ -3,58 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#132c31">
+  <meta name="theme-color" content="#161616">
   <title>Nikolas Capucci — Qualidade de software e IA</title>
   <meta name="description" content="Portfólio de Nikolas Capucci, analista de QA. Conheça os projetos Ouviris, Career Ops e ApplyPilot e experimente três cenários de avaliação de respostas de IA.">
   <meta property="og:title" content="Nikolas Capucci — Qualidade de software e IA">
   <meta property="og:description" content="Projetos em andamento e um laboratório interativo para testar respostas de IA.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <link rel="stylesheet" href="carbon.css">
   <link rel="stylesheet" href="portfolio.css">
   <script src="laboratorio.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#principal">Ir ao conteúdo</a>
-  <header class="wrap masthead">
+  <header class="masthead theme-dark"><div class="wrap bar">
     <a class="signature" href="#principal"><b aria-hidden="true">nc.</b> Nikolas Capucci</a>
-    <nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
+    <nav aria-label="Navegação principal"><a href="#laboratorio">Laboratório</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav></div>
   </header>
   <main id="principal">
     <section class="wrap hero" aria-labelledby="intro">
       <div class="intro">
-        <p class="kicker"><i></i> Portfólio de engenharia de qualidade</p>
+        <p class="kicker">Nikolas Capucci / Portfólio</p>
         <h1 id="intro">Qualidade de<br>software <em>e IA.</em></h1>
         <p class="lead">Sou Nikolas Capucci, analista de QA. Desenho cenários de teste, automatizo verificações e estudo como avaliar as respostas de modelos de linguagem.</p>
-        <a class="button" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
+        <a class="cds--btn cds--btn--primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
       </div>
-      <section class="lab" id="laboratorio" aria-labelledby="lab-title">
-        <div class="lab-top"><span class="kicker">Laboratório de QA</span><span class="indicator" aria-hidden="true">● ● ●</span></div>
+      <section class="lab theme-dark" id="laboratorio" aria-labelledby="lab-title">
+        <div class="lab-top"><span class="kicker">Laboratório de QA</span><span class="indicator" aria-hidden="true"></span></div>
         <h2 id="lab-title">Você aprovaria a resposta?</h2>
         <p class="hint">Compare a evidência fictícia com a resposta simulada de IA.</p>
         <label class="case-select" hidden>Cenário <select id="case">
-          <option value="0">01 · Ferramenta citada</option><option value="1">02 · Experiência comprovada</option><option value="2">03 · Duração ambígua</option>
+          <option value="0">01 · Cypress ou Playwright?</option><option value="1">02 · Experiência comprovada</option><option value="2">03 · Duração ambígua</option>
         </select></label>
         <dl class="sample"><dt>Evidência</dt><dd id="evidence">“Automatizei o login com Cypress.”</dd>
         <dt>Resposta simulada</dt><dd id="answer">“A pessoa automatizou o login com Playwright.”</dd></dl>
-        <div id="choices" hidden><button type="button" data-choice="approve">Aprovar</button><button type="button" data-choice="review">Pedir revisão</button></div>
+        <div id="choices" hidden><button class="cds--btn cds--btn--tertiary" type="button" data-choice="approve">Aprovar</button><button class="cds--btn cds--btn--tertiary" type="button" data-choice="review">Pedir revisão</button></div>
         <p id="feedback" role="status"></p>
         <noscript><p>Critério de revisão: a resposta trocou Cypress por Playwright.</p></noscript>
       </section>
     </section>
-    <section class="projects" id="projetos" aria-labelledby="projects-title"><div class="wrap">
-      <h2 id="projects-title">Projetos em andamento<span>.</span></h2>
+    <section class="projects theme-gray" id="projetos" aria-labelledby="projects-title"><div class="wrap">
+      <h2 id="projects-title">Projetos em andamento</h2>
       <div class="cards">
-        <article id="career-ops"><p class="kicker">IA aplicada · Estudo pessoal</p><h3>Career Ops</h3>
+        <article class="cds--tile" id="career-ops"><p class="kicker">IA aplicada · Estudo pessoal</p><h3>Career Ops</h3>
           <p>Como saber se uma vaga combina com um perfil? Uso o projeto aberto de Santiago Fernández para estudar a comparação entre vagas e currículos.</p>
           <details><summary>Meu critério de QA</summary><p>Para cada justificativa, procuro o requisito na vaga e a experiência correspondente no currículo. Uma habilidade sem evidência fica pendente de revisão.</p></details>
           <a href="https://github.com/career-ops-hq/career-ops">Projeto original <span aria-hidden="true">↗</span></a>
         </article>
-        <article id="ouviris"><p class="kicker">Qualidade · Protótipo privado</p><h3>Ouviris</h3>
+        <article class="cds--tile" id="ouviris"><p class="kicker">Qualidade · Protótipo privado</p><h3>Ouviris</h3>
           <p>Protótipo em português para explorar exames auditivos simulados. O painel, o audiograma e o histórico permitem acompanhar uma alteração ao longo do fluxo.</p>
           <details><summary>Meu critério de QA</summary><p>Ao editar um ponto do audiograma, verifico se a alteração aparece na orelha selecionada e se a outra preserva os valores anteriores. Depois, confiro o registro da simulação no histórico.</p></details>
           <span class="stack">Next.js · React · IBM Carbon</span>
         </article>
-        <article id="applypilot"><p class="kicker">Agentes de IA · Fork de estudo</p><h3>ApplyPilot</h3>
+        <article class="cds--tile" id="applypilot"><p class="kicker">Agentes de IA · Fork de estudo</p><h3>ApplyPilot</h3>
           <p>No fork do projeto de Pickle-Pixel, estudo o componente em Python que transforma a avaliação de um modelo em nota, palavras-chave e justificativa.</p>
           <details><summary>Meu critério de QA</summary><p>O código limita a nota ao intervalo de 1 a 10. Se o modelo responder 12, o valor passa a 10. Esse caso permite discutir quando registrar uma saída inválida antes de normalizá-la.</p></details>
           <a href="https://github.com/nikolascapucci/-nikos-applypilot/blob/main/src/applypilot/scoring/scorer.py">Examinar o avaliador <span aria-hidden="true">↗</span></a>
@@ -63,8 +64,9 @@
     </div></section>
     <section class="wrap contact" id="contato" aria-labelledby="contact-title">
       <div><p class="kicker">Contato profissional</p><h2 id="contact-title">Vamos conversar?</h2><p>Podemos falar sobre QA, automação de testes ou avaliação de sistemas com IA.</p></div>
-      <div class="links"><a class="button" href="https://www.linkedin.com/in/nikolascapucci">Conversar no LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/nikolascapucci">Ver perfil no GitHub <span aria-hidden="true">↗</span></a></div>
+      <div class="links"><a class="cds--btn cds--btn--primary" href="https://www.linkedin.com/in/nikolascapucci">Conversar no LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/nikolascapucci">Ver perfil no GitHub <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
+  <footer class="theme-dark"><div class="wrap"><span>Nikolas Capucci</span><a href="alternativa/">Ver edição Caderno de testes <span aria-hidden="true">↗</span></a></div></footer>
 </body>
 </html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikolas Capucci — Caderno de testes</title>
+<meta name="description" content="Portfólio de Nikolas Capucci, analista de QA e estudante de IA: estudos organizados como fichas de teste.">
+<style>
+:root{--papel:#f7f1e3;--papel2:#efe6d2;--tinta:#16302f;--petroleo:#0f4c4f;--lima:#c4e538;--lima-esc:#5f7a00;--linha:#d9cdb4;--suave:#4c5f5c;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--papel);color:var(--tinta);font:1rem/1.6 var(--sans);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(15,76,79,.07) 31px 32px);}
+a{color:var(--petroleo);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--petroleo);outline-offset:3px;border-radius:2px;box-shadow:0 0 0 6px var(--lima)}
+.pular{position:absolute;left:-999px;top:0;background:var(--petroleo);color:var(--papel);padding:.6rem 1rem;z-index:9}
+.pular:focus{left:1rem;top:1rem}
+.folha{max-width:60rem;margin:0 auto;padding:1.25rem 1.1rem 4rem;border-left:2px solid rgba(196,90,70,.35)}
+.topo{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font:.78rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--suave);border-bottom:1px solid var(--linha);padding-bottom:.75rem}
+.topo a{color:var(--petroleo)}
+.etiqueta{font:.75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--petroleo);display:inline-flex;align-items:center;gap:.5rem}
+.etiqueta::before{content:"";width:.7rem;height:.7rem;background:var(--lima);border:1px solid var(--petroleo)}
+header.capa{padding:3rem 0 2.5rem}
+h1{font:400 clamp(3rem,13vw,7.5rem)/.92 var(--serif);letter-spacing:-.02em;margin:.8rem 0 1.2rem;color:var(--petroleo)}
+h1 em{font-style:italic;color:var(--tinta)}
+.atuacao{font:italic 1.25rem/1.45 var(--serif);max-width:34rem;margin:0 0 1.75rem}
+.atuacao mark{background:linear-gradient(transparent 55%,var(--lima) 55%);color:inherit;padding:0 .1em}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;padding:0;margin:0;list-style:none}
+.botao{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.1rem;border:1.5px solid var(--petroleo);color:var(--petroleo);text-decoration:none;font-weight:600;background:var(--papel);transition:background .15s,color .15s}
+.botao:hover{background:var(--petroleo);color:var(--papel)}
+.botao.cheio{background:var(--petroleo);color:var(--papel)}
+.botao.cheio:hover{background:var(--tinta)}
+section{padding:2.5rem 0;border-top:1px solid var(--linha)}
+h2{font:400 clamp(2rem,7vw,3.2rem)/1.05 var(--serif);margin:.6rem 0 .6rem}
+.intro{color:var(--suave);max-width:38rem;margin:0 0 1.5rem}
+.fichas{display:grid;gap:1rem}
+details.ficha{background:#fffaf0;border:1px solid var(--linha);border-top:4px solid var(--petroleo);box-shadow:4px 4px 0 var(--papel2)}
+details.ficha[open]{border-top-color:var(--lima-esc)}
+summary{list-style:none;cursor:pointer;padding:1.1rem 1.1rem 1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem 1rem;align-items:start}
+summary::-webkit-details-marker{display:none}
+.num{font:.75rem var(--mono);color:var(--suave);letter-spacing:.08em;grid-column:1}
+.titulo{font:400 1.7rem/1.15 var(--serif);grid-column:1}
+.tipo{font-size:.9rem;color:var(--suave);grid-column:1}
+.sinal{grid-column:2;grid-row:1/4;width:2.2rem;height:2.2rem;border:1.5px solid var(--petroleo);display:grid;place-items:center;font:700 1.2rem var(--mono);color:var(--petroleo)}
+.sinal::before{content:"+"}
+details[open] .sinal{background:var(--lima)}
+details[open] .sinal::before{content:"−"}
+.corpo{padding:0 1.1rem 1.2rem}
+.corpo dl{margin:0;display:grid;gap:.9rem}
+.corpo dt{font:.72rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--petroleo)}
+.corpo dd{margin:.15rem 0 0}
+.corpo .criterio dd{background:rgba(196,229,56,.25);border-left:3px solid var(--lima-esc);padding:.5rem .75rem;font-family:var(--mono);font-size:.88rem}
+.fonte{margin:1rem 0 0;font-size:.9rem}
+.destaque{background:var(--petroleo);color:var(--papel);margin:0 -1.1rem;padding:2.75rem 1.1rem;border:0}
+.destaque .etiqueta{color:var(--lima)}
+.destaque h2{color:var(--papel);font-style:italic}
+.destaque p{color:#d7e3df}
+.par{display:grid;gap:1rem;margin:1.5rem 0}
+.caixa{border:1px solid rgba(247,241,227,.3);padding:1rem}
+.caixa small{display:block;font:.72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lima);margin-bottom:.5rem}
+blockquote{margin:0;font:italic 1.35rem/1.35 var(--serif);color:var(--papel)}
+.resposta{font:1.15rem/1.4 var(--serif);color:var(--papel);margin:0}
+.resposta del{color:#f0a493}
+.resposta ins{text-decoration:none;background:var(--lima);color:var(--tinta);padding:0 .2em}
+.veredito{font:.85rem var(--mono);color:var(--lima);margin:.75rem 0 0}
+.destaque .botao{border-color:var(--lima);background:var(--lima);color:var(--tinta)}
+.destaque .botao:hover{background:var(--papel)}
+.destaque a:focus-visible{outline-color:var(--lima);box-shadow:0 0 0 6px var(--tinta)}
+footer{padding-top:2rem;border-top:1px solid var(--linha);font-size:.9rem;color:var(--suave);display:grid;gap:.75rem}
+@media (min-width:44rem){.folha{padding:2rem 2.5rem 5rem}.par{grid-template-columns:1fr 1fr}.destaque{margin:0 -2.5rem;padding:3.5rem 2.5rem}.corpo dl{grid-template-columns:9rem 1fr;gap:1rem 1.5rem}.corpo dd{margin:0}.corpo .criterio{display:contents}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo" target="_self">Pular para o conteúdo</a>
+<div class="folha">
+<nav class="topo" aria-label="Edições">
+<span>Caderno de testes · edição marfim</span>
+<a href="https://nikolascapucci.github.io/nikolascapucci/">← Voltar à edição Carbon</a>
+</nav>
+<main id="conteudo">
+<header class="capa">
+<span class="etiqueta">Caso de teste nº 01 — apresentação</span>
+<h1>Nikolas <em>Capucci</em></h1>
+<p class="atuacao">Analista de <mark>QA</mark> e estudante de <mark>IA</mark>.</p>
+<ul class="links">
+<li><a class="botao cheio" href="https://www.linkedin.com/in/nikolascapucci" rel="noopener">LinkedIn ↗</a></li>
+<li><a class="botao" href="https://github.com/nikolascapucci" rel="noopener">GitHub ↗</a></li>
+</ul>
+</header>
+
+<section aria-labelledby="estudos">
+<span class="etiqueta">Fichas de estudo</span>
+<h2 id="estudos">Três estudos, três critérios</h2>
+<p class="intro">Cada ficha registra o problema, a evidência observada e o critério de QA. Abra uma ficha para ler.</p>
+<div class="fichas">
+<details class="ficha">
+<summary><span class="num">FICHA 01</span><span class="titulo">Career Ops</span><span class="tipo">Uso pessoal de projeto aberto de Santiago Fernández</span><span class="sinal" aria-hidden="true"></span></summary>
+<div class="corpo"><dl>
+<dt>Problema</dt><dd>Comparar os requisitos de uma vaga com o currículo.</dd>
+<dt>Evidência</dt><dd>Requisitos da vaga e currículo lidos lado a lado pelo projeto.</dd>
+<div class="criterio"><dt>Critério de QA</dt><dd>Cada requisito comparado precisa apontar para o trecho correspondente do currículo.</dd></div>
+</dl>
+<p class="fonte"><a href="https://github.com/career-ops-hq/career-ops" rel="noopener">Repositório público do Career Ops ↗</a></p></div>
+</details>
+<details class="ficha">
+<summary><span class="num">FICHA 02</span><span class="titulo">Ouviris</span><span class="tipo">Protótipo privado de saúde auditiva · dados simulados</span><span class="sinal" aria-hidden="true"></span></summary>
+<div class="corpo"><dl>
+<dt>Problema</dt><dd>Uma alteração no audiograma precisa estar no ouvido certo.</dd>
+<dt>Evidência</dt><dd>Audiograma e histórico com dados simulados.</dd>
+<div class="criterio"><dt>Critério de QA</dt><dd>Conferir a lateralidade da alteração no audiograma e o histórico.</dd></div>
+</dl>
+<p class="fonte">Projeto privado: sem link público.</p></div>
+</details>
+<details class="ficha">
+<summary><span class="num">FICHA 03</span><span class="titulo">ApplyPilot</span><span class="tipo">Fork de estudo do projeto de Pickle-Pixel</span><span class="sinal" aria-hidden="true"></span></summary>
+<div class="corpo"><dl>
+<dt>Problema</dt><dd>A saída de um LLM é texto livre, difícil de comparar.</dd>
+<dt>Evidência</dt><dd>Um avaliador em Python transforma a saída do LLM em notas e justificativas.</dd>
+<div class="criterio"><dt>Critério de QA</dt><dd>Toda nota precisa vir acompanhada de uma justificativa.</dd></div>
+</dl>
+<p class="fonte"><a href="https://github.com/nikolascapucci/-nikos-applypilot/blob/main/src/applypilot/scoring/scorer.py" rel="noopener">Ver scorer.py no GitHub ↗</a></p></div>
+</details>
+</div>
+</section>
+
+<section class="destaque" aria-labelledby="cypress">
+<span class="etiqueta">Em destaque · teste de fidelidade</span>
+<h2 id="cypress">Cypress ou Playwright?</h2>
+<p>Uma resposta gerada por IA deve repetir a evidência, não trocá-la.</p>
+<div class="par">
+<div class="caixa"><small>Evidência</small><blockquote>“Automatizei o login com Cypress.”</blockquote></div>
+<div class="caixa"><small>Resposta simulada</small><p class="resposta">“Automatizei o login com <del>Cypress</del> <ins>Playwright</ins>.”</p><p class="veredito">✕ Falha: a ferramenta foi substituída.</p></div>
+</div>
+<a class="botao" href="https://nikolascapucci.github.io/nikolascapucci/#laboratorio">Abrir o laboratório →</a>
+</section>
+</main>
+<footer>
+<a href="https://nikolascapucci.github.io/nikolascapucci/">← Voltar à edição Carbon</a>
+<span>Nikolas Capucci · Página estática, sem rastreamento.</span>
+</footer>
+</div>
+</body>
+</html>

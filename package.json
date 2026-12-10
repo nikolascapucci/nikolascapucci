@@ -1,0 +1,13 @@
+{
+  "name": "nikolas-capucci-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "sass --load-path=node_modules --quiet-deps --style=compressed --no-source-map src/carbon.scss docs/carbon.css"
+  },
+  "devDependencies": {
+    "@carbon/styles": "1.121.0",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "sass": "1.109.0"
+  }
+}
